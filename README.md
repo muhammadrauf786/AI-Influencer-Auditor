@@ -1,31 +1,51 @@
-# AI Influencer Auditor
+# AI Influencer Auditor: Authenticity Sketch, Honest Limits
 
-Checks whether an influencer's audience is real — before a brand pays for it.
+A small Python sketch that opens a creator profile in Playwright, sends captions and comments to a language model, and saves a Markdown report with authenticity and brand alignment scores.
 
-## What it does
+Write-up with honest limits: https://muhammadrauf.com/ai-influencer-auditor-influencer-authenticity-audit/
 
-- Evaluates a given social media profile (e.g. Instagram or Twitter) to determine whether their audience is genuine
-- Scrapes the profile's recent posts and comments, then uses an LLM to identify the percentage of "Bot-like" or generic comments ("Nice pic!", "🔥🔥🔥") versus genuine, engaged human interaction
+## Honest scope
 
-## Features
+- Credit: browser step, ten second timeout, JSON mode at temperature 0.2, specific generic comment prompt, creator and brand voice command line options, readable Markdown report.
+- The scraper never parses posts or comments. Successful load, login wall and navigation error all return the same 3 invented captions and 7 invented comments for every username, verified with a stubbed browser. The report has no mock label, source, date or sample size. Do not use it as creator due diligence.
+- Instagram address is hardcoded, no platform option, no session cookie support, no follower, engagement, growth, timing, repeat commenter, geography or demographic evidence.
+- Pod category is promised in the plan but missing from the prompt. Per comment labels are not saved, counts and score are model computed and unvalidated: score 999, genuine 50 from 2 comments, spam minus 3 and alignment banana accepted, verified.
+- Missing key returns authenticity 50 with zero counts, report prints alignment 0 out of 100 because the alignment key differs, verified. Provider failure returns zero scores and still saves a celebrated report.
+- Brand voice is interpolated into the system prompt, verified instruction injection. Captions and comments are unfenced. No timeout, retry, cost ceiling, cache or privacy step.
+- Username is not validated or encoded, verified path, query and fragment pass into the address. Warning suggesting throwaway accounts should be removed: use official APIs, creator authorised analytics or supplied exports.
+- Markdown only, no PDF. Output folder is not created, existing report overwritten silently. Pandas is required but unused. Licence was empty, MIT added.
 
-- **Profile scraping:** Fetches the last 10 posts and their top 50 comments using unofficial APIs or Playwright
-- **Authenticity scoring:** The LLM categorizes comments into `Genuine`, `Bot/Spam`, or `Pod (Engagement Group)`
-- **Brand fit analysis:** Analyzes the influencer's captions to check whether their tone aligns with a specified brand (e.g. "Family Friendly" or "Edgy")
-- **Audit report:** Outputs a PDF or Markdown report detailing the Engagement Quality Score
+## Installation
 
-## Tech Stack
-
-- Python 3.9+
-- `click` for the command-line interface
-- `python-dotenv`, `openai`, `playwright`, `pandas`
+```bash
+git clone https://github.com/muhammadrauf786/AI-Influencer-Auditor.git
+cd AI-Influencer-Auditor
+pip install -r requirements.txt
+playwright install chromium
+# Create a .env file with OPENAI_API_KEY, then:
+python -m src.report_gen creatorname --brand-voice "family friendly" --output influencer_audit.md
+```
 
 ## Usage
 
-1. Install dependencies: `pip install -r requirements.txt`
-2. Add your OpenAI API key to a `.env` file
-3. Run the auditor with an influencer profile — the audit report is generated with the Engagement Quality Score
+Treat the output as a sample report template until permitted real data replaces the mock dataset. Check the status, source and sample size yourself before sharing any score.
+
+## Testing
+
+Syntax checks passed on all four Python files on 28 December 2026. Scraper and analyser executed directly with stubbed browser, model and dotenv dependencies covering successful load returning mock data, username path and query characters, missing key score fifty, unvalidated score 999 with impossible counts, brand voice instruction injection and provider failure. Existing test suite not run, pytest, model library, dotenv, Click and Playwright are not installed. No live social profile or model call made.
+
+## Build order
+
+1. Label sample mode in the report or stop when no real data was collected.
+2. Use official APIs, creator authorised analytics or supplied exports, remove throwaway account advice.
+3. Validate username, record source, date and sample sizes, collect audience evidence.
+4. Save per comment labels, compute locally, validate every field, separate status from score.
+5. Real brand brief, fenced creator text, safe output handling, broader tests.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Keep sample labelling and honest limits explicit in any change.
 
 ## License
 
-MIT — see the LICENSE file.
+MIT, see [LICENSE](LICENSE).
